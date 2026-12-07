@@ -9,12 +9,12 @@
 - 主题：本格推理 · 文字冒险
 - 技术：纯静态前端（HTML/CSS/JS，无框架、无后端、无构建）
 - 存档：浏览器 localStorage（自动保存，随浏览器走）
-- 内置案件：第 1 话《逆转的雪夜琴声》、第 2 话《逆转的雾夜画廊》
+- 内置案件：第 1 话《逆转的雪夜琴声》、第 2 话《逆转的雾夜画廊》、第 3 话《逆转的暴雪钟摆》
 
 ## 快速开始
 
 ```bash
-git clone https://github.com/<你的用户名>/nzcp.git
+git clone https://github.com/zeroonew/nzcp.git
 cd nzcp
 python -m http.server 8085
 # 浏览器打开 http://localhost:8085/
@@ -47,7 +47,8 @@ NZCP 剧本就是一个 JSON 文件，**不需要会编程**：
 ├─ css/  js/             样式与逻辑（engine 校验/状态 · ui 渲染 · main 交互）
 ├─ cases/                内置剧本目录（index.json 注册上架）
 │   ├─ case-snow-sonata.json    第1话 · 逆转的雪夜琴声（★★★★☆）
-│   └─ case-fog-gallery.json     第2话 · 逆转的雾夜画廊（★★★★★）
+│   ├─ case-fog-gallery.json     第2话 · 逆转的雾夜画廊（★★★★★）
+│   └─ case-blizzard-clock.json  第3话 · 逆转的暴雪钟摆（★★★★★）
 ├─ docs/                剧本创作规范（喂给 AI 即可创作）
 ├─ scripts/              validate_case.py 剧本校验脚本
 └─ script-format/        JSON Schema

@@ -1,0 +1,480 @@
+{
+  "format_version": "2.0",
+  "case": {
+    "id": "case-blizzard-clock",
+    "title": "逆转的暴雪钟摆",
+    "episode": "第3话",
+    "subtitle": "～停摆的怀表，说谎的钟～",
+    "author": "NZCP 官方（高难·时间折叠版）",
+    "difficulty": 5,
+    "play_time": "约 90-120 分钟",
+    "summary": "暴雪封山的雪夜，孤宅主人死在书房——镇口监控拍到侄儿离宅进镇，酒馆作证他整晚不在，宅外雪上只有一双离去的脚印。法医说死亡在十点前后。可死者怀表停在 22:17，而全镇的钟，都说 21:47。",
+    "prologue": [
+      { "op": "narrate", "text": "12月21日，暴雪。雪见山道在午后封山，孤宅雪见庄与镇上隔着四公里风雪。" },
+      { "op": "narrate", "text": "22时47分，宅邸警铃响起——管家发现主人时雨斋宗藏倒在书房，后脑遭重击。镇口监控的存档里，侄儿冰室冬吾在『21时47分』独自离宅进镇。" },
+      { "op": "say", "who": "char_proc", "text": "暴雪封山，监控为证，酒馆作证，脚印为凭——侄儿的不在场证明，比雪还干净。张律师，你打算怎么翻？" },
+      { "op": "say", "who": "char_zhang", "text": "九条检察官，暴雪夜的卷宗往往有两层——一层是雪，一层是雪下面的东西。" },
+      { "op": "say", "who": "char_su", "text": "海帆哥，我总觉得……这案子里的『时间』，不太对劲。" },
+      { "op": "say", "who": "char_zhang", "text": "小铃，把每一份文档里的『时刻』都记下来。这一次，我们要和钟对质。" }
+    ],
+    "epilogue": [
+      { "op": "narrate", "text": "——次年，春。雪见庄易主，改为山间美术馆。" },
+      { "op": "narrate", "text": "开馆那天，展厅中央摆着两座钟：一座停在 21:47，一座停在 22:17。" },
+      { "op": "narrate", "text": "展签只有一行：『说谎的钟，与说真话的表——本案第一号证物。』" },
+      { "op": "say", "who": "char_su", "text": "海帆哥，两座钟摆在一起，像在替谁道歉。" },
+      { "op": "say", "who": "char_zhang", "text": "钟不会道歉。但修钟的人，该说一句。" }
+    ]
+  },
+
+  "characters": [
+    { "id": "char_zhang", "name": "张海帆", "role": "辩护律师" },
+    { "id": "char_su", "name": "苏小铃", "role": "律师助手" },
+    { "id": "char_proc", "name": "九条凛", "role": "检察官" },
+    { "id": "char_judge", "name": "白泽", "role": "审判长" },
+    { "id": "char_ukai", "name": "雨宫时卫", "role": "管家·钟表匠", "desc": "65岁。服侍雪见庄四十年，兼管宅内所有钟表与镇口大钟的维护。沉默寡言，手上有常年修表的薄茧。" },
+    { "id": "char_fuyu", "name": "冰室冬吾", "role": "死者之侄", "desc": "28岁。镇上木工学徒，案发当晚在酒馆。监控拍到其21时47分离宅进镇，雪上有其雨靴脚印。" },
+    { "id": "char_shoku", "name": "时枝宗一郎", "role": "镇口钟表铺老板", "desc": "60岁。经营钟表铺三十年，与死者因铺子产权结怨。案发当晚自称在家。" },
+    { "id": "char_yuki", "name": "雪枝", "role": "死者之女", "desc": "32岁。主张变卖藏品替父还债，与父亲争执激烈。案发当晚在镇上护理院陪护。" },
+    { "id": "char_toku", "name": "时雨斋宗藏", "role": "被害人·雪见庄主人", "desc": "70岁。收藏家，以雪见庄藏品闻名。有冬夜独自巡宅、点壁炉的习惯。" }
+  ],
+
+  "documents": [
+    {
+      "id": "doc_brief",
+      "type": "record",
+      "title": "案件受理概要",
+      "meta": { "no": "K-1126", "author": "辖区署刑事科", "date": "12月22日" },
+      "initial": true,
+      "blocks": [
+        { "type": "heading", "text": "接警与案情" },
+        { "type": "para", "text": "12月21日夜，暴雪封山。22时47分，雪见庄警铃响起：管家雨宫时卫发现主人时雨斋宗藏（70岁）倒在书房，后脑遭钝器重击，当场死亡。", "clue": "c_scene_basic" },
+        { "type": "para", "text": "镇口监控存档显示：侄儿冰室冬吾于21时47分离宅进镇，其后雪见庄再无他的出入记录。", "clue": "c_gate_frame" },
+        { "type": "para", "text": "酒馆老板卯木及多名熟客作证：冰室冬吾当晚整晚在酒馆，『十点多进门』，直至打烊。", "clue": "c_tavern_claim" },
+        { "type": "para", "text": "宅外雪上只有一双雨靴脚印，自正门通向镇道——没有回程脚印。法医推定死亡在22时前后。", "clue": "c_prints_basic" },
+        { "type": "para", "text": "死者随身怀表摔停在书房地板上——表针停在22时17分。", "clue": "c_watch_basic" },
+        { "type": "para", "text": "控方主张：侄儿冰室冬吾案发前离宅，行至半途折返杀叔，被暴雪与风雪掩盖了回程——雪停之后，脚印早被新雪填平。", "clue": "c_prosecution" },
+        { "type": "dig", "text": "卷宗末页钉着值勤警员的一页随记，字迹被暖气烘得发皱……", "reveal": [
+          { "type": "para", "text": "随警随记：镇口大钟与雪见庄的老钟，都是雨宫先生的维护范围——他每月上門校钟。可这一晚，两座钟说的时刻，与怀表说的，差了三十分钟。", "clue": "c_clock_note", "keywords": ["雨宫先生", "差了三十分钟"] }
+        ] },
+        { "type": "sign", "text": "受理编号：第K-1126号" }
+      ]
+    },
+    {
+      "id": "doc_gate",
+      "type": "report",
+      "title": "镇口监控与气象记录",
+      "meta": { "no": "K-1126-02", "author": "安防系统·气象站", "date": "12月23日" },
+      "initial": true,
+      "blocks": [
+        { "type": "heading", "text": "监控存档" },
+        { "type": "para", "text": "镇口监控杆于21时47分抓拍一名穿雨靴的离宅者，走向镇道。存档时间戳由镇口大钟授时——该钟由雨宫时卫每月维护校时。", "clue": "c_gate_detail" },
+        { "type": "para", "text": "监控杆电池与存储卡完好，图像无剪辑痕迹。暴雪夜能见度极低，图像中人影模糊，仅可辨雨靴与步态。", "clue": "c_image_quality" },
+        { "type": "heading", "text": "气象站记录" },
+        { "type": "para", "text": "12月21日降雪自午后持续，22时30分降雪停止；23时后风雪交加，23时40分起积雪封死山道。", "clue": "c_snow_stop" },
+        { "type": "para", "text": "降雪强度记录：21时至22时为中等降雪（每小时新雪约三厘米），22时30分后为细小湿雪（每小时不足一厘米）。", "clue": "c_snow_rate" },
+        { "type": "sign", "text": "气象站·原始记录封存" }
+      ]
+    },
+    {
+      "id": "doc_autopsy",
+      "type": "report",
+      "title": "尸检与现场勘查报告",
+      "meta": { "no": "K-1126-04", "author": "鉴识科·法医科", "date": "12月23日" },
+      "initial": true,
+      "blocks": [
+        { "type": "heading", "text": "法医结论" },
+        { "type": "para", "text": "死者后脑单次钝器重击，创口与书房铜镇纸吻合，一击毙命。低温模型推定死亡时间为21时15分至22时45分之间（置信度一般——当夜室温波动大）。", "clue": "c_death_window" },
+        { "type": "heading", "text": "现场勘查" },
+        { "type": "para", "text": "死者怀表（自动机械表，每月由雨宫时卫校准）停摆于22时17分，表镜裂——坠落所致。表内无任何外力拨针痕迹。", "clue": "c_watch_detail" },
+        { "type": "para", "text": "书房壁炉余烬尚温，书房北窗半开——窗台积雪有擦蹭痕，死者鞋底有后山湿泥。", "clue": "c_window_open" },
+        { "type": "dig", "text": "报告夹层里压着鉴识科一段没归档的备注……", "reveal": [
+          { "type": "para", "text": "尸温备注：遗体被发现时体表温度低于书房室温的推算值——低温模型按书房室温建模偏低。若死者被移至北窗风口处冷却过，『22时45分』的窗口上界会被整体推早约一小时。", "clue": "c_cooling_note", "keywords": ["低于书房室温", "推早约一小时"] }
+        ] },
+        { "type": "sign", "text": "鉴识科·存档" }
+      ]
+    },
+    {
+      "id": "doc_family",
+      "type": "testimony",
+      "title": "家属与侄儿笔录",
+      "meta": { "no": "K-1126-05", "author": "记录人：田所刑警", "date": "12月23日" },
+      "initial": true,
+      "blocks": [
+        { "type": "heading", "text": "证人：雪枝（32岁，死者之女）" },
+        { "type": "quote", "text": "「上个月我劝父亲变卖藏品替庄里还债，他拍着桌子吼我：『雪见庄的画，一幅都不许出馆！』——警官，我吼的是画，不是人。」", "clue": "c_yuki_quarrel" },
+        { "type": "para", "text": "附·案发当晚21时至23时，雪枝在镇上护理院陪护其母，护理簿有其签名。", "clue": "c_yuki_alibi" },
+        { "type": "heading", "text": "证人：冰室冬吾（28岁，死者之侄）" },
+        { "type": "quote", "text": "「那晚我十点前就进了酒馆，卯木老板可以作证。我根本没回过雪见庄——我的雨靴还摆在庄里正门边，那是前天回来时换的。」", "clue": "c_fuyu_testimony" },
+        { "type": "quote", "text": "「监控里那人穿我的雨靴？可我那晚人一直在镇上……除非，有人穿着我的靴子，替我走了一趟。」", "clue": "c_fuyu_doubt" },
+        { "type": "sign", "text": "记录人：辖区署刑警 田所" }
+      ]
+    },
+    {
+      "id": "doc_tavern",
+      "type": "testimony",
+      "title": "酒馆证词",
+      "meta": { "no": "K-1126-06", "author": "记录人：田所刑警", "date": "12月24日" },
+      "initial": true,
+      "blocks": [
+        { "type": "heading", "text": "证人：卯木（酒馆老板）" },
+        { "type": "quote", "text": "「冬吾那孩子十点差一刻进的门，炉边第二张桌子，一坐就到打烊。暴雪夜谁还往山里跑？他连雨靴都是干的——进门时靴上一点雪都没有！」", "clue": "c_tavern_detail" },
+        { "type": "para", "text": "酒馆挂钟与镇口大钟同属雨宫时卫的维护范围——卯木说，『雨宫先生每月来校钟，从没不准过』。", "clue": "c_tavern_clock" },
+        { "type": "sign", "text": "记录人：辖区署刑警 田所" }
+      ]
+    },
+    {
+      "id": "doc_watch",
+      "type": "report",
+      "title": "怀表鉴定报告",
+      "meta": { "no": "K-1126-07", "author": "辩方委托·钟表研究所", "date": "12月26日" },
+      "initial": true,
+      "blocks": [
+        { "type": "heading", "text": "鉴定结论" },
+        { "type": "para", "text": "该自动机械表走时精度经年校验，误差不超过每日两秒——案发前一周刚由雨宫时卫校准校时。", "clue": "c_watch_accurate" },
+        { "type": "para", "text": "停摆时刻22时17分为机械停摆（发条尽、摆轮停），非外力拨针——表针如实记录了主人倒下的时刻。", "clue": "c_watch_truth" },
+        { "type": "para", "text": "对照组：镇口大钟授时与酒馆挂钟当晚读数一致，均为『21时47分』——与怀表相差整整三十分钟。", "clue": "c_watch_gap" },
+        { "type": "sign", "text": "钟表研究所·第214号鉴定单" }
+      ]
+    },
+    {
+      "id": "doc_clocklog",
+      "type": "record",
+      "title": "钟表维护记录",
+      "meta": { "no": "K-1126-08", "author": "雪见庄·账房", "date": "12月26日" },
+      "initial": false,
+      "requires_findings": ["f_time_forged"],
+      "blocks": [
+        { "type": "heading", "text": "雨宫时卫的维护台账" },
+        { "type": "para", "text": "镇口大钟、雪见庄老钟、酒馆挂钟——三钟同轴校准，皆由雨宫时卫每月维护。12月10日最后一次校时记录：『三钟同步，误差一分以内。』", "clue": "c_three_clocks", "keywords": ["三钟同步", "12月10日"] },
+        { "type": "para", "text": "维护工具与钥匙登记：雨宫时卫持镇口大钟钥匙、庄内老钟钥匙与维护工具箱各一。工具箱内有拨针器、油壶与校时仪。", "clue": "c_ukai_keys", "keywords": ["拨针器", "校时仪"] },
+        { "type": "para", "text": "附注：12月20日庄主批示——『开春要请外人来校钟，老钟与镇钟都换新的校时方式』。", "clue": "c_ukai_note", "keywords": ["换新的校时方式"] },
+        { "type": "sign", "text": "雪见庄账房·存档" }
+      ]
+    },
+    {
+      "id": "doc_study",
+      "type": "report",
+      "title": "书房二次勘查报告",
+      "meta": { "no": "K-1126-09", "author": "鉴识科·二次勘查", "date": "12月27日" },
+      "initial": false,
+      "requires_findings": ["f_time_forged"],
+      "blocks": [
+        { "type": "heading", "text": "复勘结论" },
+        { "type": "para", "text": "书房北窗插销为内开式，窗台外侧积雪有双程擦痕——窗曾开合两次。窗下积雪上有一组皮鞋印（尺码40），自后山径而来，止于书房窗下。", "clue": "c_window_prints", "keywords": ["尺码40", "后山径"] },
+        { "type": "para", "text": "庄内老钟（镇馆古董钟）摆锤油渍新鲜，齿轮侧有反复拨动的细密磨痕——近期被多次校准拨动。", "clue": "c_clock_hand", "keywords": ["摆锤油渍", "反复拨动"] },
+        { "type": "para", "text": "正门边雨靴一双（尺码42，冰室冬吾所有）：靴帮有雪、靴底有镇道冻土的泥——穿它的人走过雪路。", "clue": "c_boots_used", "keywords": ["尺码42", "靴底有镇道冻土的泥"] },
+        { "type": "sign", "text": "鉴识科·二次勘查存档" }
+      ]
+    },
+    {
+      "id": "doc_snowfield",
+      "type": "report",
+      "title": "雪原脚印复勘报告",
+      "meta": { "no": "K-1126-10", "author": "鉴识科·三次勘查", "date": "12月28日" },
+      "initial": false,
+      "requires_findings": ["f_death_moved"],
+      "blocks": [
+        { "type": "heading", "text": "脚印时序分析" },
+        { "type": "para", "text": "正门至镇道雨靴印（尺码42）成行清晰——落雪于21时至22时为中等强度，靴印边缘锐利，应成于22时30分降雪停止之前。", "clue": "c_prints_before_stop", "keywords": ["边缘锐利", "22时30分"] },
+        { "type": "para", "text": "后山径皮鞋印（尺码40）覆于雨靴印之上——覆雪不足一厘米的湿雪层上，边缘同样锐利，成于降雪停止之后。", "clue": "c_prints_after_stop", "keywords": ["覆于雨靴印之上", "降雪停止之后"] },
+        { "type": "para", "text": "关键时序：雨靴印在前，皮鞋印在后——『离宅者』未归，而另有其人自后山归来。", "clue": "c_prints_order", "keywords": ["雨靴印在前", "皮鞋印在后"] },
+        { "type": "sign", "text": "鉴识科·三次勘查存档" }
+      ]
+    },
+    {
+      "id": "doc_shop",
+      "type": "testimony",
+      "title": "钟表铺老板证词",
+      "meta": { "no": "K-1126-11", "author": "记录人：田所刑警", "date": "12月29日" },
+      "initial": false,
+      "requires_findings": ["f_time_forged"],
+      "blocks": [
+        { "type": "heading", "text": "证人：时枝宗一郎（60岁，镇口钟表铺老板）" },
+        { "type": "quote", "text": "「时雨斋要收回我的铺面——欠他家的租子我认了三十年，可雪见庄那批藏品的账，比铺面烫手得多。我跟他闹过，他放话：『开春审计藏品，铺子的事好商量。』」", "clue": "c_shop_grudge", "keywords": ["开春审计藏品", "烫手得多"] },
+        { "type": "quote", "text": "「那晚暴雪封山，我整晚在铺子里赶一批修表活计，账本与我妻子都能作证——我连庄门都没出。」", "clue": "c_shop_alibi", "keywords": ["整晚在铺子里", "账本与我妻子"] },
+        { "type": "para", "text": "附注：时枝的铺钟为自产自校，从不接入镇口大钟授时——他的钟当晚读数21时47分，为自行校准结果。", "clue": "c_shop_clock", "keywords": ["自产自校", "自行校准"] },
+        { "type": "sign", "text": "记录人：辖区署刑警 田所" }
+      ]
+    },
+    {
+      "id": "doc_ledger",
+      "type": "record",
+      "title": "藏品档案与旧账",
+      "meta": { "no": "K-1126-12", "author": "雪见庄·账房", "date": "12月30日" },
+      "initial": false,
+      "requires_findings": ["f_clockmaker"],
+      "blocks": [
+        { "type": "heading", "text": "藏品档案（节录）" },
+        { "type": "para", "text": "藏品清单第37号：《雪松图》轴，登记为翠川吟舟真迹。附注栏一行小字（笔迹经辨为雨宫时卫）：『昭和五十年冬，换补——原轴裂损，以自摹补之，原轴封于库下。』", "clue": "c_ledger_swap", "keywords": ["换补", "原轴封于库下"] },
+        { "type": "para", "text": "当年经手人签名：时雨斋宗藏（知情）·雨宫时卫（换补）。四十年间无人查验——直到开春审计启封。", "clue": "c_ledger_40y", "keywords": ["四十年间无人查验", "开春审计"] },
+        { "type": "dig", "text": "账房更深处，还压着一本发黄的维修随记……", "reveal": [
+          { "type": "para", "text": "维修随记（雨宫笔迹）：『昭和五十年冬，庄里揭不开锅。先生让我补画抵债——我说补一幅就好，先生没说话，只让我把原轴封进库下。这一封，就是四十年。』", "clue": "c_ledger_dig", "keywords": ["补画抵债", "这一封，就是四十年"] }
+        ] },
+        { "type": "sign", "text": "雪见庄账房·封存" }
+      ]
+    },
+    {
+      "id": "doc_dismiss",
+      "type": "record",
+      "title": "人事与辞退信",
+      "meta": { "no": "K-1126-13", "author": "庄务·警方调档", "date": "12月31日" },
+      "initial": false,
+      "requires_findings": ["f_clockmaker"],
+      "blocks": [
+        { "type": "heading", "text": "辞退信（未寄出）" },
+        { "type": "para", "text": "12月18日，时雨斋宗藏手书：『雨宫君：开春审计藏品，账房体例将改。您服务庄中四十年，本该养老——然旧账须了断，恕不能留。12月25日交接。——宗藏』", "clue": "c_dismiss_letter", "keywords": ["开春审计藏品", "12月25日交接"] },
+        { "type": "para", "text": "人事附档：雨宫时卫入庄四十年，考评优秀，无违规记录；唯12月20日起被免除『校钟』职责（『换新的校时方式』批示即此）。", "clue": "c_ukai_record", "keywords": ["免除『校钟』职责", "考评优秀"] },
+        { "type": "sign", "text": "庄务·调档存根" }
+      ]
+    },
+    {
+      "id": "doc_letter",
+      "type": "letter",
+      "title": "未寄出的信",
+      "meta": { "no": "K-1126-14", "author": "时雨斋宗藏遗物", "date": "整理于1月2日" },
+      "initial": false,
+      "requires_findings": ["f_footprints_forged"],
+      "blocks": [
+        { "type": "heading", "text": "信·致雪枝（未封缄）" },
+        { "type": "para", "text": "「雪枝：开春审计，我打算把四十年前那本账摊开——雪见庄欠你母亲一个明白，也欠雨宫先生一个明白。辞退信我写了，可我想先陪你去海边，把欠你的那些夏天还回来。」", "clue": "c_letter_plan", "keywords": ["四十年前那本账", "还回来"] },
+        { "type": "para", "text": "「老钟要停了。雨宫先生说，镇上的钟与庄里的钟，差了三十年——他说的是玩笑，还是提醒，我还没想明白。」", "clue": "c_letter_clock", "keywords": ["差了三十年", "玩笑"] },
+        { "type": "sign", "text": "遗物清点·雪枝收讫" }
+      ]
+    }
+  ],
+
+  "clues": [
+    { "id": "c_scene_basic", "label": "暴雪夜的书房命案", "text": "12月21日夜暴雪封山，管家发现主人时雨斋宗藏倒在书房，后脑遭钝器重击当场死亡。", "category": "physical", "initial": true, "source": "doc_brief" },
+    { "id": "c_gate_frame", "label": "监控：21时47分离宅", "text": "镇口监控存档显示侄儿冰室冬吾于21时47分离宅进镇，其后再无庄内出入记录。", "category": "physical", "initial": true, "source": "doc_brief" },
+    { "id": "c_tavern_claim", "label": "酒馆：整晚不在场", "text": "酒馆老板卯木及多名熟客作证：冰室冬吾当晚整晚在酒馆，十点多进门直至打烊。", "category": "testimony", "initial": true, "source": "doc_brief" },
+    { "id": "c_prints_basic", "label": "雪上只有离去的脚印", "text": "宅外雪上只有一双雨靴脚印自正门通向镇道，没有回程脚印；法医推定死亡在22时前后。", "category": "physical", "initial": true, "source": "doc_brief" },
+    { "id": "c_watch_basic", "label": "停摆的怀表", "text": "死者随身怀表摔停在书房地板上，表针停在22时17分。", "category": "physical", "initial": true, "source": "doc_brief" },
+    { "id": "c_prosecution", "label": "控方：折返杀叔", "text": "控方主张：侄儿离宅后半途折返杀叔，回程脚印被新雪填平。", "category": "testimony", "initial": true, "source": "doc_brief" },
+    { "id": "c_clock_note", "label": "两座钟差了三十分钟", "text": "随警随记：镇口大钟与雪见庄老钟都是雨宫时卫的维护范围——当晚两座钟说的时刻与怀表说的差了三十分钟。", "category": "background", "source": "doc_brief" },
+    { "id": "c_gate_detail", "label": "监控存档细节", "text": "镇口监控21时47分抓拍一名穿雨靴的离宅者；存档时间戳由镇口大钟授时，该钟由雨宫时卫每月维护校时。", "category": "physical", "initial": true, "source": "doc_gate" },
+    { "id": "c_image_quality", "label": "图像仅辨雨靴", "text": "监控电池与存储卡完好，图像无剪辑；暴雪夜能见度极低，人影模糊，仅可辨雨靴与步态。", "category": "physical", "initial": true, "source": "doc_gate" },
+    { "id": "c_snow_stop", "label": "降雪22时30分停止", "text": "12月21日降雪持续至22时30分停止；23时后风雪交加，23时40分起积雪封死山道。", "category": "physical", "initial": true, "source": "doc_gate" },
+    { "id": "c_snow_rate", "label": "两段降雪强度", "text": "21时至22时为中等降雪（每小时新雪约三厘米）；22时30分后为细小湿雪（每小时不足一厘米）。", "category": "physical", "initial": true, "source": "doc_gate" },
+    { "id": "c_death_window", "label": "法医推定21:15-22:45", "text": "低温模型推定死亡时间为21时15分至22时45分之间——置信度一般，当夜室温波动大。", "category": "physical", "initial": true, "source": "doc_autopsy" },
+    { "id": "c_watch_detail", "label": "怀表：机械停摆", "text": "怀表（自动机械表，每月由雨宫时卫校准）停摆于22时17分，表镜裂为坠落所致，无外力拨针痕迹。", "category": "physical", "initial": true, "source": "doc_autopsy" },
+    { "id": "c_window_open", "label": "北窗半开·后山湿泥", "text": "书房壁炉余烬尚温，北窗半开；窗台积雪有擦蹭痕，死者鞋底有后山湿泥。", "category": "physical", "initial": true, "source": "doc_autopsy" },
+    { "id": "c_cooling_note", "label": "尸温异常备注", "text": "遗体体表温度低于书房室温的推算值——若死者被移至北窗风口冷却，『22时45分』的窗口上界会被整体推早约一小时。", "category": "physical", "source": "doc_autopsy" },
+    { "id": "c_yuki_quarrel", "label": "争执：她护藏品", "text": "雪枝劝父变卖藏品还债，父亲吼的是『雪见庄的画，一幅都不许出馆』——她护的恰是藏品。", "category": "testimony", "initial": true, "source": "doc_family" },
+    { "id": "c_yuki_alibi", "label": "雪枝的护理陪护", "text": "案发当晚21时至23时，雪枝在镇上护理院陪护其母，护理簿有其签名。", "category": "physical", "initial": true, "source": "doc_family" },
+    { "id": "c_fuyu_testimony", "label": "侄儿：十点前进酒馆", "text": "冰室冬吾自称十点前就进了酒馆，整晚未回雪见庄；雨靴仍摆在庄里正门边。", "category": "testimony", "initial": true, "source": "doc_family" },
+    { "id": "c_fuyu_doubt", "label": "侄儿：有人替我走了一趟", "text": "『监控里那人穿我的雨靴？除非有人穿着我的靴子，替我走了一趟。』", "category": "testimony", "initial": true, "source": "doc_family" },
+    { "id": "c_tavern_detail", "label": "酒馆：靴上无雪", "text": "酒馆老板：冬吾十点差一刻进门，一坐到打烊；进门时雨靴上一点雪都没有。", "category": "testimony", "initial": true, "source": "doc_tavern" },
+    { "id": "c_tavern_clock", "label": "酒馆钟：从没不准过", "text": "酒馆挂钟与镇口大钟同属雨宫时卫的维护范围——『雨宫先生每月来校钟，从没不准过』。", "category": "background", "initial": true, "source": "doc_tavern" },
+    { "id": "c_watch_accurate", "label": "怀表：精度每日两秒", "text": "怀表走时精度经年校验，误差不超过每日两秒——案发前一周刚由雨宫时卫校准。", "category": "physical", "initial": true, "source": "doc_watch" },
+    { "id": "c_watch_truth", "label": "怀表如实记录倒下时刻", "text": "停摆22时17分为机械停摆，非外力拨针——表针如实记录了主人倒下的时刻。", "category": "physical", "initial": true, "source": "doc_watch" },
+    { "id": "c_watch_gap", "label": "表与钟差三十分钟", "text": "对照组：镇口大钟授时与酒馆挂钟当晚读数一致，均为21时47分——与怀表相差整整三十分钟。", "category": "physical", "initial": true, "source": "doc_watch" },
+    { "id": "c_three_clocks", "label": "三钟同轴校准", "text": "镇口大钟、雪见庄老钟、酒馆挂钟三钟同轴校准，皆由雨宫时卫每月维护；12月10日最后校时记录『三钟同步，误差一分以内』。", "category": "physical", "source": "doc_clocklog" },
+    { "id": "c_ukai_keys", "label": "雨宫持三钟钥匙", "text": "雨宫时卫持镇口大钟钥匙、庄内老钟钥匙与维护工具箱（内设拨针器、油壶与校时仪）各一。", "category": "physical", "source": "doc_clocklog" },
+    { "id": "c_ukai_note", "label": "开春换校时方式", "text": "12月20日庄主批示：『开春要请外人来校钟，老钟与镇钟都换新的校时方式』。", "category": "background", "source": "doc_clocklog" },
+    { "id": "c_window_prints", "label": "窗下皮鞋印尺码40", "text": "书房北窗插销为内开式，窗台外侧积雪有双程擦痕；窗下雪上一组皮鞋印（尺码40）自后山径而来，止于书房窗下。", "category": "physical", "source": "doc_study" },
+    { "id": "c_clock_hand", "label": "老钟被反复拨动", "text": "庄内老钟摆锤油渍新鲜，齿轮侧有反复拨动的细密磨痕——近期被多次校准拨动。", "category": "physical", "source": "doc_study" },
+    { "id": "c_boots_used", "label": "雨靴走过雪路", "text": "正门边雨靴一双（尺码42，冰室冬吾所有）：靴帮有雪、靴底有镇道冻土的泥——穿它的人走过雪路。", "category": "physical", "source": "doc_study" },
+    { "id": "c_prints_before_stop", "label": "雨靴印成于雪停前", "text": "正门至镇道雨靴印边缘锐利——中等降雪时段，应成于22时30分降雪停止之前。", "category": "physical", "source": "doc_snowfield" },
+    { "id": "c_prints_after_stop", "label": "皮鞋印成于雪停后", "text": "后山径皮鞋印覆于雨靴印之上——不足一厘米的湿雪层上，边缘锐利，成于降雪停止之后。", "category": "physical", "source": "doc_snowfield" },
+    { "id": "c_prints_order", "label": "出在前归在后", "text": "关键时序：雨靴印（出）在前，皮鞋印（回）在后——『离宅者』未归，而另有其人自后山归来。", "category": "physical", "source": "doc_snowfield" },
+    { "id": "c_shop_grudge", "label": "铺主与主人的旧怨", "text": "时枝宗一郎：时雨斋要收回他的铺面；主人放话『开春审计藏品，铺子的事好商量』——账比铺面烫手。", "category": "testimony", "source": "doc_shop" },
+    { "id": "c_shop_alibi", "label": "铺主整晚在铺", "text": "时枝宗一郎：暴雪夜整晚在铺子里赶修表活计，账本与妻子可作证——连庄门都没出。", "category": "testimony", "source": "doc_shop" },
+    { "id": "c_shop_clock", "label": "铺主自产自校", "text": "时枝的铺钟自产自校，从不接入镇口大钟授时——其钟当晚读数21时47分，为自行校准结果。", "category": "physical", "source": "doc_shop" },
+    { "id": "c_ledger_swap", "label": "四十年前的换补", "text": "藏品第37号《雪松图》附注（雨宫笔迹）：『昭和五十年冬，换补——原轴裂损，以自摹补之，原轴封于库下。』", "category": "background", "source": "doc_ledger" },
+    { "id": "c_ledger_40y", "label": "四十年无人查验", "text": "当年经手人：时雨斋宗藏（知情）·雨宫时卫（换补）。四十年间无人查验——直到开春审计启封。", "category": "background", "source": "doc_ledger" },
+    { "id": "c_ledger_dig", "label": "换补的来由", "text": "雨宫笔迹随记：『庄里揭不开锅，先生让我补画抵债……这一封，就是四十年。』", "category": "background", "source": "doc_ledger" },
+    { "id": "c_dismiss_letter", "label": "辞退信12月25日交接", "text": "12月18日庄主手书：开春审计藏品、旧账须了断，『12月25日交接』——雨宫时卫被辞退。", "category": "background", "source": "doc_dismiss" },
+    { "id": "c_ukai_record", "label": "雨宫被免除校钟", "text": "人事附档：雨宫时卫入庄四十年考评优秀；唯12月20日起被免除『校钟』职责。", "category": "background", "source": "doc_dismiss" },
+    { "id": "c_letter_plan", "label": "信：摊开四十年旧账", "text": "庄主信中：开春审计打算把四十年前那本账摊开——想先陪雪枝去海边，把欠的夏天还回来。", "category": "background", "source": "doc_letter" },
+    { "id": "c_letter_clock", "label": "信：钟差三十年", "text": "『老钟要停了。雨宫先生说，镇上的钟与庄里的钟，差了三十年——是玩笑，还是提醒，我还没想明白。』", "category": "background", "source": "doc_letter" }
+  ],
+
+  "findings": [
+    { "id": "f_alibi_wall", "label": "如雪的不在场证明", "text": "监控21时47分离宅＋酒馆整晚作证＋雪上单程脚印——侄儿冰室冬吾的不在场证明三面合璧，比雪还干净。可链条再干净，也只是『表面』。" },
+    { "id": "f_time_forged", "label": "说谎的钟", "text": "怀表（每日两秒精度）停在22时17分，而镇口大钟与酒馆挂钟都说21时47分——差整整三十分钟。座钟被拨慢了：整个『不在场证明』建立在一个被伪造的时间坐标上。" },
+    { "id": "f_death_moved", "label": "被移动的死亡时刻", "text": "尸温低于室温推算值——遗体被移至北窗风口冷却，法医窗口上界被推早约一小时。真实死亡时刻在窗口之外：22时47分，怀表说的那个时刻。" },
+    { "id": "f_clockmaker", "label": "唯一会拨钟的人", "text": "三钟同轴校准、钥匙与拨针器都在雨宫时卫手里——庄主还要在开春换掉他的校钟职责。唯一能在暴雪夜无声拨慢两座钟的人，就是守了四十年钟的人。" },
+    { "id": "f_daughter_clear", "label": "雪枝的清白", "text": "争执里她吼的是『一幅都不许出馆』——她护的恰是藏品；案发时段她在护理院陪护，护理簿为凭。动机不成立。" },
+    { "id": "f_shop_clear", "label": "铺主的旧怨与新钟", "text": "时枝与主人的旧怨是真的——可他整晚在铺里赶活，账本与妻子作证；他的钟自产自校，从没接入镇口授时。怨是怨，手是手，两不相干。" },
+    { "id": "f_footprints_forged", "label": "出在前，归在后", "text": "雨靴印成于降雪停止前，皮鞋印成于降雪停止后、覆在雨靴印之上——『离宅者』未归，另有其人自后山归来。监控里『侄儿离宅』，是有人穿着侄儿的雨靴，替他走了一趟。" },
+    { "id": "f_motive", "label": "四十年与最后一次校钟", "text": "四十年前补画抵债、原轴封库；开春审计将启封，辞退信12月25日交接——雨宫时卫用一生守住的秘密，在暴雪夜被『最后一次校钟』终结。" }
+  ],
+
+  "questions": [
+    {
+      "id": "q_alibi",
+      "title": "如雪的不在场证明",
+      "stage": 1,
+      "prompt": "检方的逮捕书上写着『不在场证明三面合璧』。把构成这座雪墙的材料一件件摆上来——先看清它，才谈得上看穿它。",
+      "requires_clues": ["c_gate_frame", "c_tavern_claim", "c_prints_basic"],
+      "answer": ["c_gate_frame", "c_tavern_claim", "c_prints_basic"],
+      "hint": "监控一刻、酒馆一证、脚印一痕——检方开庭陈词里念过的三样。",
+      "on_correct": {
+        "finding": "f_alibi_wall",
+        "script": [
+          { "op": "say", "who": "char_proc", "text": "看见了？暴雪夜的证明，比雪还干净。辩方律师，你的当事人一个字都赖不掉。" },
+          { "op": "say", "who": "char_zhang", "text": "三面合璧——漂亮得，像是替我们摆好的。" }
+        ]
+      },
+      "on_wrong": { "message": "检察官的『不在场』一共三面：监控时刻、酒馆作证、雪上脚印。把它们凑齐。" }
+    },
+    {
+      "id": "q_watch",
+      "title": "停摆的怀表",
+      "stage": 2,
+      "prompt": "辩方委托的怀表鉴定到了。它说明这场『完美不在场』——从根上就不成立？",
+      "requires_findings": ["f_alibi_wall"],
+      "answer": ["c_watch_truth", "c_watch_gap"],
+      "hint": "一块表与两座钟，各自说了什么时刻？它们差了多少？",
+      "locked_hint": "辩方委托的《怀表鉴定报告》已经入档——一块每天只差两秒的表，和两座『从没不准过』的钟，请对一对。",
+      "on_correct": {
+        "finding": "f_time_forged",
+        "script": [
+          { "op": "fx", "type": "flash_text", "text": "矛盾！" },
+          { "op": "say", "who": "char_zhang", "text": "怀表停在22时17分——镇口大钟与酒馆挂钟却都说21时47分。差整整三十分钟——钟，说谎了。" }
+        ]
+      },
+      "on_wrong": { "message": "表与钟各报了一个时刻——把两个时刻放在一起，差了多少？那『三十分钟』是谁的手笔？" }
+    },
+    {
+      "id": "q_forensic",
+      "title": "被移动的死亡时刻",
+      "stage": 3,
+      "prompt": "死亡时刻本身可疑。让法医报告与气象记录对质——『22时45分』的上界，是被谁推早的？",
+      "requires_findings": ["f_time_forged"],
+      "answer": ["c_cooling_note", "c_window_open", "c_snow_stop"],
+      "hint": "尸温为什么低于室温？北窗的半开与后山的湿泥各说了什么？降雪何时停止？",
+      "locked_hint": "《尸检报告》夹层里那段没归档的备注、《书房二次勘查》与《气象记录》都已入档——死亡时刻被移动过的痕迹，就在这三份材料里。",
+      "on_correct": {
+        "finding": "f_death_moved",
+        "script": [
+          { "op": "say", "who": "char_su", "text": "遗体被移到北窗风口冷却过……法医窗口被推早了整整一小时！" },
+          { "op": "say", "who": "char_zhang", "text": "真实的死亡时刻，是怀表说的22时17分之后——22时47分。窗口之外的时间，才是真相的时间。" }
+        ]
+      },
+      "on_wrong": { "message": "尸温备注说遗体被移至风口；北窗半开、死者鞋底有后山湿泥——遗体是怎么『挪』的？降雪何时停止，决定了脚印何时冻结。" }
+    },
+    {
+      "id": "q_ukai",
+      "title": "唯一会拨钟的人",
+      "stage": 4,
+      "prompt": "谁能在暴雪夜无声拨慢两座钟？把『有能力』的三件套钉死。",
+      "requires_findings": ["f_time_forged"],
+      "answer": ["c_three_clocks", "c_ukai_keys", "c_ukai_note"],
+      "hint": "三钟同轴校准；钥匙与拨针器在谁手里？庄主12月20日的批示又说了什么？",
+      "locked_hint": "《钟表维护记录》已入档——三钟的钥匙、工具与『换新的校时方式』的批示，都指向同一个人。",
+      "on_correct": {
+        "finding": "f_clockmaker",
+        "script": [
+          { "op": "say", "who": "char_su", "text": "三座钟的钥匙和拨针器……全在雨宫先生一个人手里。" },
+          { "op": "say", "who": "char_zhang", "text": "而庄主批示：开春，『换新的校时方式』。守了四十年钟的人，被安排离开他守护的钟。" }
+        ]
+      },
+      "on_wrong": { "message": "三钟同轴校准；钥匙与拨针器登记在谁名下？12月20日的批示写了什么——谁在被『换掉』？" }
+    },
+    {
+      "id": "q_daughter",
+      "title": "雪枝的清白",
+      "stage": 4,
+      "prompt": "为父还债的激烈争执——死者的女儿真有杀机吗？把她的『动机』拆开看。",
+      "requires_findings": ["f_time_forged"],
+      "answer": ["c_yuki_quarrel", "c_yuki_alibi"],
+      "hint": "争执里她吼的是哪一句？案发时段她的护理簿写着什么？",
+      "locked_hint": "《家属与侄儿笔录》已入档——争执的来龙去脉与护理陪护的记录，都写在她自己的证词里。",
+      "on_correct": {
+        "finding": "f_daughter_clear",
+        "script": [
+          { "op": "say", "who": "char_su", "text": "她吼的是『一幅都不许出馆』……她护的恰是藏品。" },
+          { "op": "say", "who": "char_zhang", "text": "案发时段她在护理院，护理簿为凭。动机不成立——清掉一个无辜的人，雪就矮了一截。" }
+        ]
+      },
+      "on_wrong": { "message": "争执——她吼出口的是哪一句话？案发时段——护理簿上签的是谁的名？把这两件事连起来。" }
+    },
+    {
+      "id": "q_shop",
+      "title": "铺主的旧怨与新钟",
+      "stage": 5,
+      "prompt": "与主人结怨三十年的钟表铺老板——他恨得起来，也下得了手吗？",
+      "requires_findings": ["f_time_forged"],
+      "answer": ["c_shop_grudge", "c_shop_alibi", "c_shop_clock"],
+      "hint": "旧怨是真的——可他整晚在哪？他的钟与镇口大钟，是一路的吗？",
+      "locked_hint": "《钟表铺老板证词》已入档——旧怨、不在场与那口『自产自校』的钟，都在他自己的证词里。",
+      "on_correct": {
+        "finding": "f_shop_clear",
+        "script": [
+          { "op": "say", "who": "char_su", "text": "账本和妻子的证词……他整晚在铺子里赶活计。" },
+          { "op": "say", "who": "char_zhang", "text": "他的钟自产自校，从没接入镇口授时——怨是怨，手是手。旧怨洗不掉，可雪见庄的钟，不是他的手笔。" }
+        ]
+      },
+      "on_wrong": { "message": "旧怨是真的——可他整晚在哪（账本与妻子）？他的钟是接入镇口授时的吗？把『怨』与『手』分开看。" }
+    },
+    {
+      "id": "q_prints",
+      "title": "出在前，归在后",
+      "stage": 6,
+      "prompt": "雪上只有一双离去的脚印——可复勘报告说『另有其人归来』。把这条时序走完。",
+      "requires_findings": ["f_death_moved"],
+      "answer": ["c_prints_before_stop", "c_prints_after_stop", "c_prints_order", "c_boots_used"],
+      "hint": "雨靴印成于何时？皮鞋印成于何时、覆在谁之上？正门边的雨靴又说明了什么？",
+      "locked_hint": "《雪原脚印复勘报告》已入档——降雪停止的时刻，是脚印时序的锚；雨靴与皮鞋，两双鞋两条路。",
+      "on_correct": {
+        "finding": "f_footprints_forged",
+        "script": [
+          { "op": "say", "who": "char_zhang", "text": "雨靴印成于雪停之前，皮鞋印成于雪停之后、覆在雨靴印上——『离宅者』未归，另有其人自后山归来。" },
+          { "op": "narrate", "text": "监控里那个『侄儿』，是有人穿着侄儿的雨靴，替他走了一趟。" }
+        ]
+      },
+      "on_wrong": { "message": "降雪何时停止？雨靴印与皮鞋印各成于何时？正门边的雨靴——是干的还是走过雪路的？四件东西拼出一条时序。" }
+    },
+    {
+      "id": "q_motive",
+      "title": "四十年与最后一次校钟",
+      "stage": 7,
+      "prompt": "最后一块拼图：他为什么要在暴雪夜拨慢两座钟？把这条从旧账到辞退信的资金线走完。",
+      "requires_findings": ["f_footprints_forged"],
+      "answer": ["c_ledger_swap", "c_ledger_40y", "c_dismiss_letter", "c_ukai_record"],
+      "hint": "藏品第37号的附注、四十年无人查验、辞退信的交接日期、被免除的校钟职责——四件事连成一条线。",
+      "locked_hint": "《藏品档案与旧账》《人事与辞退信》都已入档——账房深处那本发黄的随记，也在等你翻。",
+      "on_correct": {
+        "finding": "f_motive",
+        "script": [
+          { "op": "narrate", "text": "昭和五十年的补画抵债，原轴封库四十年；开春审计将启封，辞退信12月25日交接。" },
+          { "op": "say", "who": "char_zhang", "text": "雨宫先生用一生守住的那本账，在暴雪夜被『最后一次校钟』终结——他拨慢的不是钟，是自己余生的钟。" }
+        ]
+      },
+      "on_wrong": { "message": "四十年前发生了什么（换补与原轴）？开春审计会查到什么？辞退信约的哪一天交接？谁被免除了校钟职责？" }
+    }
+  ],
+
+  "accusation": {
+    "prompt": "谁杀了时雨斋宗藏？请提交同时支撑『说谎的钟』『出在前归在后』与『动机闭环』的完整证据链。",
+    "suspects": ["char_fuyu", "char_shoku", "char_yuki", "char_ukai"],
+    "culprit": "char_ukai",
+    "required_findings": ["f_time_forged", "f_footprints_forged", "f_motive"],
+    "on_correct": {
+      "script": [
+        { "op": "fx", "type": "flash_text", "text": "异议！" },
+        { "op": "say", "who": "char_zhang", "text": "检察官阁下，请看这间屋子里的『时间』——怀表（每日两秒精度）停在22时17分，镇口大钟与酒馆挂钟却都说21时47分。差整整三十分钟——钟，说谎了。" },
+        { "op": "say", "who": "char_proc", "text": "……钟会自己说谎？荒谬！" },
+        { "op": "say", "who": "char_zhang", "text": "钟不会说谎——说谎的是拨钟的手。三钟同轴校准，钥匙与拨针器登记在雨宫时卫名下；庄主12月20日批示『换新的校时方式』，辞退信约在12月25日交接。唯一会拨钟的人，就是守了四十年钟的人。" },
+        { "op": "say", "who": "char_proc", "text": "可监控里，分明是侄儿21时47分离宅！酒馆也作证他整晚不在——" },
+        { "op": "say", "who": "char_zhang", "text": "监控里那个『侄儿』，是雨宫先生穿着侄儿的雨靴替他走的一趟。雪原复勘：雨靴印成于降雪停止之前，皮鞋印成于雪停之后、覆在雨靴印上——『离宅者』未归，另有其人自后山归来。" },
+        { "op": "say", "who": "char_proc", "text": "可、可死亡时刻呢！法医说22时45分前——" },
+        { "op": "say", "who": "char_zhang", "text": "法医的窗口是被遗体『挪』出来的——尸温低于室温推算值，遗体被移至北窗风口冷却，窗口上界被推早约一小时。真实的死亡时刻，是怀表说的22时17分之后：22时47分。" },
+        { "op": "say", "who": "char_proc", "text": "动机呢！空口无凭！" },
+        { "op": "say", "who": "char_zhang", "text": "昭和五十年，庄里揭不开锅——雨宫先生补画抵债，原轴封入库下，一封四十年。开春审计将启封，辞退信12月25日交接。他拨慢的不是钟——是他自己余生的钟。" },
+        { "op": "narrate", "text": "全场寂静。壁炉的火苗轻轻跳了一下。" },
+        { "op": "say", "who": "char_ukai", "text": "……不愧是搜查一课出来的人。先生，您教了我四十年钟——最后一课，是怎么让钟说谎的。" },
+        { "op": "say", "who": "char_ukai", "text": "那晚我只想把庄园的钟拨慢三十分，让侄儿那孩子干干净净地睡一觉。可他坐在书房里等我，手里拿着辞退信……我这一生修了四十年钟，最后一次校钟，校的是自己的时刻。" },
+        { "op": "say", "who": "char_judge", "text": "……本庭宣判：被告冰室冬吾，无罪。雨宫时卫，当场逮捕。" },
+        { "op": "fx", "type": "shake" }
+      ]
+    },
+    "on_wrong": {
+      "message": "证据链还不完整——『说谎的钟』『出在前归在后』『四十年与最后一次校钟』，三条结论都齐了吗？",
+      "script": [
+        { "op": "say", "who": "char_proc", "text": "辩方律师，直觉不能代替证据——法庭只认完整的链条。" }
+      ]
+    }
+  }
+}
