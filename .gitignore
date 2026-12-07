@@ -7,6 +7,11 @@
 dist/
 *.qoder.site
 
+# 测试与杂项产物
+req23.txt
+*.jpeg
+*.jpg
+
 # 格式历史遗留（v1 仅本地存档）
 script-format/legacy-v1/
 
